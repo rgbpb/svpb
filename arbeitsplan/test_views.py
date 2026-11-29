@@ -55,7 +55,8 @@ class SimpleTest(TestCase):
         self.client.force_login(melder)
 
         # Submit a remark and preference change together while observing notifications.
-        # Patch the notifyVorstand function to check how many times it is called and with what arguments.
+        # Patch the notifyVorstand function to check how many times it is called and 
+        # with what arguments.
         with patch("arbeitsplan.views.notifyVorstand") as notify:
             response = self.client.post(
                 reverse("arbeitsplan-meldung"),
